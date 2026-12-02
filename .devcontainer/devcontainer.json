@@ -5,8 +5,10 @@
     "ghcr.io/astral-sh/uv:latest": {}
   },
   "postCreateCommand": "uv python install 3.14.10 && uv sync --no-dev",
-  "postStartCommand": "echo 'FCC environment ready. Start the server with: uv run fcc-server'",
-  "forwardPorts": [8082],
+  "postStartCommand": "if ! pgrep -af '[f]cc-server' >/dev/null; then nohup uv run fcc-server >/tmp/fcc-server.log 2>&1 & fi",
+  "forwardPorts": [
+    8082
+  ],
   "portsAttributes": {
     "8082": {
       "label": "FCC API",
